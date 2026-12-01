@@ -1,0 +1,127 @@
+name: 📱 ArnaSX2 Android Build
+
+on:
+  push:
+    branches:
+      - master
+    paths-ignore:
+      - '**/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: arnasx2-android
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Android APK (arm64)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        working-directory: platforms/android
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
+
+      - name: Install NDK + CMake
+        run: yes | sdkmanager "ndk;29.0.14206865" "cmake;3.31.6" "build-tools;36.0.0" >/dev/null || true
+
+      - name: Fetch shaderc third-party deps
+        run: python3 app/src/main/cpp/3rdparty/shaderc/utils/git-sync-deps
+
+      - name: Install Rust Android target
+        run: rustup target add aarch64-linux-android
+
+      - name: Build release APK (PGO)
+        env:
+          VC: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          PGO_ARGS="-Parmsx2.pgo=none"
+          if [ -f pgo/armsx2.profdata ]; then
+            PGO_ARGS="-Parmsx2.pgo=optimize -Parmsx2.pgoProfile=$PWD/pgo/armsx2.profdata"
+          fi
+          echo "PGO: $PGO_ARGS"
+          ./gradlew :app:assembleGithubRelease $PGO_ARGS \
+            -Parmsx2.versionCode="$((1000 + VC))" \
+            -Parmsx2.versionName="1.0.${VC}" \
+            -Parmsx2.applicationId=com.arnatech.arnasx2 \
+            -Parmsx2.channel=stable \
+            -Parmsx2.appLabel=@string/app_name \
+            --stacktrace
+
+      - name: Sign APK
+        env:
+          KS_B64: ${{ secrets.ARNASX2_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ARNASX2_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.ARNASX2_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          BT="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          BUILT=app/build/outputs/apk/github/release/app-github-release.apk
+          test -f "$BUILT"
+          mkdir -p out
+          cp "$BUILT" out/unsigned.apk
+          zip -qd out/unsigned.apk "META-INF/*" >/dev/null 2>&1 || true
+          "$BT/zipalign" -f -P 16 4 out/unsigned.apk out/aligned.apk
+          if [ -n "${KS_B64:-}" ]; then
+            echo "Signing with the ArnaSX2 release key (updates install over the previous version)."
+            printf '%s' "$KS_B64" | base64 -d > "$RUNNER_TEMP/arnasx2.jks"
+            "$BT/apksigner" sign --ks "$RUNNER_TEMP/arnasx2.jks" --ks-key-alias "$KEY_ALIAS" \
+              --ks-pass "pass:$KS_PASS" --key-pass "pass:$KS_PASS" \
+              --in out/aligned.apk --out out/ArnaSX2-android-arm64.apk
+          else
+            echo "::warning::ARNASX2_KEYSTORE_B64 secret not set: signing with a one-off key. Uninstall the old ArnaSX2 before installing this one."
+            keytool -genkeypair -keystore "$RUNNER_TEMP/tmp.jks" -alias tmp -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass temp1234 -keypass temp1234 -dname "CN=ArnaSX2 (temporary)" >/dev/null
+            "$BT/apksigner" sign --ks "$RUNNER_TEMP/tmp.jks" --ks-key-alias tmp --ks-pass pass:temp1234 --key-pass pass:temp1234 \
+              --in out/aligned.apk --out out/ArnaSX2-android-arm64.apk
+          fi
+          "$BT/apksigner" verify out/ArnaSX2-android-arm64.apk
+          "$BT/aapt2" dump badging out/ArnaSX2-android-arm64.apk | head -3
+          ls -lh out/ArnaSX2-android-arm64.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ArnaSX2-android-arm64
+          path: platforms/android/out/ArnaSX2-android-arm64.apk
+
+      - name: Publish "latest" release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: ArnaSX2 Android (latest build)
+          make_latest: true
+          files: platforms/android/out/ArnaSX2-android-arm64.apk
+          body: |
+            ArnaSX2 untuk Android (versi 1.0.${{ github.run_number }}), build automatik dari commit ${{ github.sha }}.
+
+            **Cara pasang**
+            1. Muat turun `ArnaSX2-android-arm64.apk` pada tablet/telefon (Android 8+ 64-bit).
+            2. Buka fail itu dan benarkan "Pasang apl tidak diketahui" jika diminta.
+            3. Pilih BIOS PS2 yang anda dump sendiri dari konsol PS2 anda, kemudian folder game (.iso / .chd).
+
+            **Apa yang berbeza dari ARMSX2**
+            - Tetapan pertama dipilih ikut peranti (Galaxy Tab S6 / Adreno 640 = profil sederhana; Tab S6 Lite Exynos = profil ringan).
+            - Cakera dimuat ke RAM jika muat dalam RAM, jadi bacaan dari SD card tidak tersekat.
+            - Patch 50/60 FPS diaktifkan automatik (~795 game). Boleh dimatikan di Settings → Patches.
+            - Tema ArnaSX2 Night. Dipasang berasingan daripada ARMSX2 (com.arnatech.arnasx2).
+
+            Berasaskan ARMSX2 (https://github.com/ARMSX2/ARMSX2) dan PCSX2, lesen GPL-3.0.
