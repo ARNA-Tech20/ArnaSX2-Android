@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ArnaSX2 in-app mark: rounded indigo tile + amber disc "A". -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M26,2 h56 a24,24 0 0 1 24,24 v56 a24,24 0 0 1 -24,24 h-56 a24,24 0 0 1 -24,-24 v-56 a24,24 0 0 1 24,-24 z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="0" android:startY="0" android:endX="108" android:endY="108">
+                <item android:offset="0" android:color="#FF2A2F66" />
+                <item android:offset="1" android:color="#FF0C0D15" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:pathData="M35,80 L54,29 L73,80"
+        android:strokeWidth="11" android:strokeLineCap="round" android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="54" android:startY="29" android:endX="54" android:endY="80">
+                <item android:offset="0" android:color="#FFFFC860" />
+                <item android:offset="1" android:color="#FFF08C12" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FF141733" android:strokeColor="#FFFFD27A" android:strokeWidth="5.5"
+        android:pathData="M44.5,64 a9.5,9.5 0 1,0 19,0 a9.5,9.5 0 1,0 -19,0" />
+    <path android:fillColor="#FFFFD27A" android:pathData="M51.4,64 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+    <path android:fillColor="#FF8C9BFF" android:pathData="M74.8,31 a4.2,4.2 0 1,0 8.4,0 a4.2,4.2 0 1,0 -8.4,0" />
+</vector>

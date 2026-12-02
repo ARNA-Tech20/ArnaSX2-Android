@@ -644,6 +644,22 @@ fun HomeScreen(
                     item(span = { GridItemSpan(maxLineSpan) }) { librarySearch(Modifier.fillMaxWidth()) }
                 }
 
+                // ArnaSX2: Lichii-style spotlight hero (focused game, else the last game played).
+                if (ArnaUi.showHero.value && state.initialized && state.query.isBlank()) {
+                    val focused = viewModel.selectedGame()
+                    val heroGame = focused ?: state.recentGames.firstOrNull() ?: state.visibleGames.firstOrNull()
+                    if (heroGame != null) {
+                        item(span = { GridItemSpan(maxLineSpan) }, key = "arna-hero") {
+                            SpotlightHero(
+                                game = heroGame,
+                                fromRecents = focused == null && state.recentGames.firstOrNull() == heroGame,
+                                onPlay = { viewModel.launch(heroGame) },
+                                onMore = { menuGame = heroGame },
+                            )
+                        }
+                    }
+                }
+
                 // List layout: one filter control instead of category sections. Stacking shelves
                 // inside a single-column list just makes a longer list, so List narrows instead.
                 //
@@ -2298,7 +2314,7 @@ private fun showsMemcardCover(game: GameInfo): Boolean {
 }
 
 @Composable
-private fun GameCover(
+internal fun GameCover(
     game: GameInfo,
     modifier: Modifier = Modifier,
     cornerRadius: Dp = 12.dp,

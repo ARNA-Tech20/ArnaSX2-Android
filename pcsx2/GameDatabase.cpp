@@ -55,6 +55,8 @@ static constexpr char GAMEDB_YAML_FILE_NAME[] = "GameIndex.yaml";
 // patches / dynaPatches) get cleared when the override specifies them so we
 // REPLACE rather than append. The file is optional — missing is a silent skip.
 static constexpr char GAMEDB_OVERRIDE_YAML_FILE_NAME[] = "armsx2_overrides.yaml";
+// ArnaSX2: its own per-game fixes, applied last, through the same override path.
+static constexpr char ARNA_GAMEFIXES_YAML_FILE_NAME[] = "ArnaSX2GameFixes.yaml";
 
 static std::unordered_map<std::string, GameDatabaseSchema::GameEntry> s_game_db;
 static std::once_flag s_load_once_flag;
@@ -1410,6 +1412,10 @@ void GameDatabase::initDatabase()
 	loadFile(
 		Path::Combine(EmuFolders::Resources, GAMEDB_OVERRIDE_YAML_FILE_NAME),
 		GAMEDB_OVERRIDE_YAML_FILE_NAME,
+		/*is_override=*/true);
+	loadFile(
+		Path::Combine(EmuFolders::Resources, ARNA_GAMEFIXES_YAML_FILE_NAME),
+		ARNA_GAMEFIXES_YAML_FILE_NAME,
 		/*is_override=*/true);
 }
 

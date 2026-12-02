@@ -1688,7 +1688,7 @@ if(ARMSX2_EMBED_RESOURCES OR ANDROID)
 	set(ARMSX2_EMBEDDED_RESOURCE_DIRS shaders/common shaders/opengl shaders/vulkan)
 	# GameIndex.yaml is 2.7 MB of YAML and worth every byte: without it no game
 	# gets its fixes, patches or memcard filters, and nothing says why.
-	set(ARMSX2_EMBEDDED_RESOURCE_FILES GameIndex.yaml)
+	set(ARMSX2_EMBEDDED_RESOURCE_FILES GameIndex.yaml ArnaSX2GameFixes.yaml)
 	# The app packs no copy of the mobile GameDB overlay; the core carries it.
 	if(ANDROID)
 		list(APPEND ARMSX2_EMBEDDED_RESOURCE_FILES

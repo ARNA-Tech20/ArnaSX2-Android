@@ -1,19 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!--
-  savetowerforeground is a fully pre-composed icon (tower + its own dark radial
-  background) that fills the whole 1024px square. Dropping it straight into an
-  adaptive-icon <foreground> with gravity="fill" stretches it across the entire
-  108dp layer, so the launcher mask (which only shows the centre ~72dp safe zone)
-  crops the dark margins and zooms hard into the tower. Inset the artwork so the
-  full composition lands inside the safe zone and the tower keeps its breathing
-  room; the ~18% margin shows the solid #01071C adaptive background, which matches
-  the artwork's dark edges so the seam is invisible.
--->
-<inset xmlns:android="http://schemas.android.com/apk/res/android"
-    android:inset="18%">
-    <bitmap
-        android:antialias="true"
-        android:dither="true"
-        android:gravity="fill"
-        android:src="@drawable/savetowerforeground" />
-</inset>
+<!-- ArnaSX2 launcher glyph: amber "A" whose crossbar is a disc, with a periwinkle spark. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:pathData="M35,80 L54,29 L73,80"
+        android:strokeWidth="11" android:strokeLineCap="round" android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="54" android:startY="29" android:endX="54" android:endY="80">
+                <item android:offset="0" android:color="#FFFFC860" />
+                <item android:offset="1" android:color="#FFF08C12" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FF141733" android:strokeColor="#FFFFD27A" android:strokeWidth="5.5"
+        android:pathData="M44.5,64 a9.5,9.5 0 1,0 19,0 a9.5,9.5 0 1,0 -19,0" />
+    <path android:fillColor="#FFFFD27A" android:pathData="M51.4,64 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+    <path android:fillColor="#FF8C9BFF" android:pathData="M74.8,31 a4.2,4.2 0 1,0 8.4,0 a4.2,4.2 0 1,0 -8.4,0" />
+</vector>

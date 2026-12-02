@@ -1,0 +1,18 @@
+# ArnaSX2 per-game fixes (Android build, based on ARMSX2)
+# ========================================================
+# Loaded LAST, after GameIndex.yaml and ARMSX2's armsx2_overrides.yaml, through the same
+# GameDatabase override path, so the same merge rules apply:
+#   - gsHWFixes is replaced wholesale.
+#   - gameFixes, speedHacks, patches, memcardFilters and dynaPatches are replaced wholesale whenever
+#     the entry lists at least one item, so restate every upstream key you want to keep.
+#   - clampModes and roundModes merge one key at a time.
+#
+# Every entry needs a comment above it: who and when, the symptom it fixes, and what it was tested on
+# (ArnaSX2 version, renderer, device/GPU, e.g. "Galaxy Tab S6 / Adreno 640 / Vulkan").
+# Report slow or broken games with the "Game report" form in this repository's Issues tab.
+#
+# Example (commented out, not a real fix):
+# SLUS-00000:
+#   gsHWFixes:
+#     autoFlush: 1
+{}

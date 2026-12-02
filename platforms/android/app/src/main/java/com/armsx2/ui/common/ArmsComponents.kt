@@ -119,21 +119,25 @@ fun ArmsBackdrop(
 @Composable
 fun ArmsLogo(modifier: Modifier = Modifier, showWordmark: Boolean = true, iconSize: Dp = 42.dp) {
     Row(modifier = modifier, verticalAlignment = Alignment.CenterVertically) {
-        // The ARMSX2 tower mark (bagas's logo), circle-cropped so its dark square
-        // corners don't show — matches the round hero render.
+        // ArnaSX2 mark: amber disc "A" on a rounded indigo tile (the tile is part of the vector).
         Image(
-            painter = painterResource(id = R.drawable.savetowerforeground),
-            contentDescription = "ARMSX2",
-            modifier = Modifier.size(iconSize).clip(CircleShape),
+            painter = painterResource(id = R.drawable.arnasx2_mark),
+            contentDescription = "ArnaSX2",
+            modifier = Modifier.size(iconSize),
         )
         if (showWordmark) {
             Spacer(Modifier.width(12.dp))
             Text(
-                text = "ARMSX2",
+                text = androidx.compose.ui.text.buildAnnotatedString {
+                    append("Arna")
+                    pushStyle(androidx.compose.ui.text.SpanStyle(color = MaterialTheme.colorScheme.primary))
+                    append("SX2")
+                    pop()
+                },
                 color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.Black,
-                letterSpacing = 1.2.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.4.sp,
             )
         }
     }

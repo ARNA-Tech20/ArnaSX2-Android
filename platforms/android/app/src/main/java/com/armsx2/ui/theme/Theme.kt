@@ -603,7 +603,7 @@ fun Armsx2Theme(content: @Composable () -> Unit) {
     }
     MaterialTheme(
         colorScheme = resolved,
-        typography = ArmsTypography,
+        typography = ArnaTypography,
     ) {
         Armsx2LayoutDirection(content)
     }

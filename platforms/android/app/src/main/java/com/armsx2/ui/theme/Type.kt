@@ -2,6 +2,8 @@ package com.armsx2.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
@@ -74,3 +76,33 @@ val ArmsTypography = Typography(
         fontWeight = FontWeight.Medium,
     ),
 )
+
+
+/** ArnaSX2: Lexend (SIL OFL 1.1) for the whole app, the same face the PC version uses. */
+val Lexend = FontFamily(
+    Font(com.armsx2.R.font.lexend_regular, FontWeight.Normal),
+    Font(com.armsx2.R.font.lexend_medium, FontWeight.Medium),
+    Font(com.armsx2.R.font.lexend_semibold, FontWeight.SemiBold),
+    Font(com.armsx2.R.font.lexend_bold, FontWeight.Bold),
+    Font(com.armsx2.R.font.lexend_bold, FontWeight.Black),
+)
+
+val ArnaTypography: Typography = ArmsTypography.run {
+    Typography(
+        displayLarge = displayLarge.copy(fontFamily = Lexend),
+        displayMedium = displayMedium.copy(fontFamily = Lexend),
+        displaySmall = displaySmall.copy(fontFamily = Lexend),
+        headlineLarge = headlineLarge.copy(fontFamily = Lexend),
+        headlineMedium = headlineMedium.copy(fontFamily = Lexend),
+        headlineSmall = headlineSmall.copy(fontFamily = Lexend),
+        titleLarge = titleLarge.copy(fontFamily = Lexend),
+        titleMedium = titleMedium.copy(fontFamily = Lexend),
+        titleSmall = titleSmall.copy(fontFamily = Lexend),
+        bodyLarge = bodyLarge.copy(fontFamily = Lexend),
+        bodyMedium = bodyMedium.copy(fontFamily = Lexend),
+        bodySmall = bodySmall.copy(fontFamily = Lexend),
+        labelLarge = labelLarge.copy(fontFamily = Lexend),
+        labelMedium = labelMedium.copy(fontFamily = Lexend),
+        labelSmall = labelSmall.copy(fontFamily = Lexend),
+    )
+}

@@ -1,18 +1,22 @@
+<p align="center"><img src="branding/arnasx2_logo.png" alt="ArnaSX2" width="420"></p>
+
 # ArnaSX2 untuk Android
 
-**ArnaSX2 Android** ialah versi ARMSX2 (emulator PS2 untuk ARM/Android, berasaskan PCSX2) oleh Ricky Azwan ([ARNA-Tech20](https://github.com/ARNA-Tech20)). Versi PC: [ARNA-Tech20/ArnaSX2](https://github.com/ARNA-Tech20/ArnaSX2).
+**ArnaSX2 Android** ialah versi ARMSX2 (emulator PS2 untuk Android, berasaskan PCSX2) oleh Ricky Azwan ([ARNA-Tech20](https://github.com/ARNA-Tech20)). Versi PC: [ArnaSX2](https://github.com/ARNA-Tech20/ArnaSX2).
 
 | Ciri | ARMSX2 asal | ArnaSX2 |
 |---|---|---|
-| Tetapan pertama | Sama untuk semua peranti | Dipilih ikut peranti: Adreno 618-649 (Galaxy Tab S6) = profil sederhana, Mali lama / peranti lemah (Tab S6 Lite Exynos) = profil ringan |
-| Main dari SD card | Dibaca terus dari kad | Cakera dimuat ke RAM jika muat (selamat: kembali ke bacaan biasa jika RAM tidak cukup) |
-| Patch 50/60 FPS | Hidupkan satu-satu | Automatik untuk ~795 game (Settings → Patches → 50/60 FPS Patches) |
-| Tema | Blue | ArnaSX2 Night (indigo + amber) |
+| Rupa | Grid biasa | UI moden ala Lichii: panel "spotlight" di atas library (cover kabur, tajuk besar, butang **Play**), font Lexend, tema **ArnaSX2 Night**, ikon ArnaSX2 |
+| Tetapan pertama | Sama untuk semua | Ikut peranti: Adreno 618-649 (Galaxy Tab S6) = sederhana, Mali lama / peranti lemah = ringan |
+| Main dari SD card | Dibaca terus dari kad | Cakera dimuat ke RAM jika muat |
+| Patch 50/60 FPS | Hidupkan satu-satu | Automatik (~795 game) |
+| Fix per-game | GameDB + armsx2_overrides | + `bin/resources/ArnaSX2GameFixes.yaml` |
+| Kemas kini dari ARMSX2 | – | Sync automatik mingguan, kemudian APK baharu |
 | Pakej | com.armsx2 | com.arnatech.arnasx2 (boleh dipasang bersebelahan ARMSX2) |
 
-Muat turun APK: [Releases](https://github.com/ARNA-Tech20/ArnaSX2-Android/releases/latest). BIOS PS2 dan game tidak disertakan.
+Muat turun APK: [Releases](https://github.com/ARNA-Tech20/ArnaSX2-Android/releases/latest). Lapor game bermasalah dengan borang **🎮 Game report** di tab Issues. BIOS PS2 dan game tidak disertakan.
 
-Lesen GPL-3.0, sama seperti ARMSX2 dan PCSX2. Semua kredit emulator teras kepada pasukan ARMSX2 dan PCSX2.
+Lesen GPL-3.0, sama seperti ARMSX2 dan PCSX2. Font Lexend: SIL OFL 1.1 (`branding/Lexend-OFL.txt`).
 
 ---
 
